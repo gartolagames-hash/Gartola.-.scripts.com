@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Biblioteca de Scripts</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+      overflow: hidden;
+    }
+    canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -1;
+    }
+    .container {
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      margin-bottom: 40px;
+      color: #fff;
+    }
+    .script {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px auto;
+      width: 300px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.8);
+    }
+    .script h3 { margin-bottom: 10px; }
+    .download-btn {
+      display: inline-block;
+      background-color: #001f3f;
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .download-btn:hover {
+      background-color: #003366;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <div class="container">
+    <h1>Biblioteca de Scripts</h1>
+
+    <div class="script">
+      <h3>🧠 Script Roube um Brainrot</h3>
+      <p>Versão Shard.V4 — Cria plataforma e ajusta velocidade.</p>
+      <a href="script%20steal%20a%20brainrot%20(roube%20um%20brainrot).txt" class="download-btn" download>Baixar Script</a>
+    </div>
+
+    <div class="script">
+      <h3>🏙️ Brookhaven</h3>
+      <p>Script Brookhaven - executa via link externo.</p>
+      <a href="brookhaven%20(brookhaven).txt" class="download-btn" download>Baixar Script</a>
+    </div>
+
+    <div class="script">
+      <h3>🔥 Script RodrigoBlox</h3>
+      <p>Carrega código externo de -heat/main.lua.</p>
+      <a href="Script%20Steal%20a%20Brainrot%20(RodrigoBlox).txt" class="download-btn" download>Baixar Script</a>
+    </div>
+  </div>
+
+  <script>
+    // === EFEITO DE PARTÍCULAS BRANCAS ===
+    const canvas = document.getElementById("particles");
+    const ctx = canvas.getContext("2d");
+    let w, h;
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    const particles = [];
+    for (let i = 0; i < 120; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2,
+        dx: (Math.random() - 0.5) * 0.5,
+        dy: (Math.random() - 0.5) * 0.5,
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#fff";
+      for (let p of particles) {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > w) p.dx *= -1;
+        if (p.y < 0 || p.y > h) p.dy *= -1;
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
